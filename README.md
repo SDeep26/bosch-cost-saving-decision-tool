@@ -2,6 +2,8 @@
 
 Ranks production units by failure risk and picks the inspection level that minimises total cost (inspection spend plus the cost of missed defects).
 
+**Result:** inspecting the riskiest 1% of units catches 27% of failures and cuts cost by about 24% (illustrative costs).
+
 ## Problem
 Only about 0.58% of units fail final inspection, so accuracy is meaningless: a model predicting "all pass" is 99.4% accurate and catches nothing. The real question is how many units to inspect and what it saves.
 
@@ -34,11 +36,14 @@ Bosch Production Line Performance (Kaggle competition), numeric features. I used
 Failure risk concentrates in production line 3, stations 29, 30 and 33. The top feature is L3_S29_F3351, roughly twice as influential as the next. These are associations to investigate, not proven causes.
 
 ## Files
-- bosch_cost_saving_model.ipynb: full analysis
+- bosch_cost_saving_model.ipynb: full Python analysis (model, cost analysis, SHAP)
 - scored_test_set.csv: actual outcome and predicted risk for each test unit
-- cost_by_cutoff.csv: cost, recall and precision at each inspection level
+- cost_by_cutoff.csv: cost curve calculated in Python
 - sensitivity.csv: results under different miss costs
 - shap_importance.csv: top 20 features
+- analysis.sql: PostgreSQL queries (cost curve, lift by decile)
+- cost_curve.csv, lift_by_decile.csv: SQL outputs used by the dashboard
+- bosch_dashboard.pbix, dashboard.png: Power BI dashboard and screenshot
 
 ## Limitations
 - Costs are illustrative; real figures would change the optimal cutoff
