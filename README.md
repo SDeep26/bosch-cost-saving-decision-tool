@@ -47,8 +47,13 @@ Failure risk concentrates in production line 3, stations 29, 30 and 33. The top 
 - Precision is low in absolute terms (15.8% at the top 1%); the value is in ranking risk
 - The Bosch features are anonymised, so SHAP results are indicative only
 
-## Next steps
-SQL analysis of the scored data (cost by cutoff, lift by risk decile) and a Power BI dashboard with an adjustable cutoff and cost assumptions.
+## SQL and dashboard
+SQL (PostgreSQL) on the scored test set: cost by inspection level, lift by risk decile, and the cost curve (see analysis.sql). Power BI dashboard (bosch_dashboard.pbix; open in Power BI Desktop) with an adjustable inspection cutoff.
+
+![Dashboard](dashboard.png)
+
+- Lift by decile: the riskiest 10% of units fail at 2.26%, which is 3.9x the average, and hold 181 of the 463 failures. The ranking is strongest at the top; the middle deciles are noisy.
+- Inspecting more than about 12% of units costs more than inspecting nothing under these assumptions.
 
 ## Tools
-Python, pandas, scikit-learn, LightGBM, SHAP (Kaggle Notebooks); SQL and Power BI (in progress).
+Python, pandas, scikit-learn, LightGBM, SHAP (Kaggle Notebooks); PostgreSQL, DBeaver; Power BI Desktop.
